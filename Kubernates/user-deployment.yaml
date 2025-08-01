@@ -15,3 +15,8 @@ spec:
       containers:
         - name: users
           image: inukag/kub-user-taskapp:v2
+          env:
+            - name: AUTH_URL
+              value: localhost
+        - name: auth
+          image: inukag/kub-auth-taskapp
