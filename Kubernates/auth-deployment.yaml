@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: auth-deployment
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: auth
+  template:
+    metadata:
+      labels:
+        app: auth
+    spec:
+      containers:
+        # - name: users
+        #   image: inukag/kub-user-taskapp:v2
+        #   env:
+        #     - name: AUTH_URL
+        #       value: localhost
+        - name: auth
+          image: inukag/kub-auth-taskapp
