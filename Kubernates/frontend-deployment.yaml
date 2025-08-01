@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-deployment
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+    spec:
+      containers:
+        - name: frontend
+          image: inukag/kub-frontend-taskapp
+          # env:
+            # - name: AUTH_URL
+            # # localhost when both containers in the same pod
+            #   # value: localhost
+            #   # value: "10.101.183.51"
+            #   value: "auth-service.default"
+
+       
