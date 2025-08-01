@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: task-deployment
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: task
+  template:
+    metadata:
+      labels:
+        app: task
+    spec:
+      containers:
+        - name: task
+          image: inukag/kub-task-taskapp:latest
+          env:
+            - name: AUTH_URL
+            # localhost when both containers in the same pod
+              # value: localhost
+              # value: "10.101.183.51"
+              value: "auth-service.default"
+            - name: TASKS_FOLDER
+              value: "tasks" 
+       

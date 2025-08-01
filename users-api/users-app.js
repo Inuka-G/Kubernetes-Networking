@@ -26,7 +26,7 @@ app.post('/signup', async (req, res) => {
     //v1// const hashedPW = await axios.get('http://auth/hashed-password/' + password);
     //v2 const hashedPW = "dummy";
     //v3
-    const hashedPW = await axios.get(`http://${process.env.AUTH_SERVICE_SERVICE_HOST}/hashed-password/` + password);
+    const hashedPW = await axios.get(`http://${process.env.AUTH_URL}/hashed-password/` + password);
 
     // since it's a dummy service, we don't really care for the hashed-pw either
     console.log(hashedPW, email);
